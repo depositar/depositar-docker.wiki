@@ -23,6 +23,8 @@ To verify a successful Docker installation, run `docker run hello-world` and `do
 
 The depositar should be running at https://localhost:8443 (please ignore certificate warnings).
 
+There is a sysadmin user: `ckan_admin` (PW: `test1234`) by default.
+
 ## Tear down the depositar service
 
     $ docker compose down -v
