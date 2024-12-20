@@ -7,7 +7,7 @@ To verify a successful Docker installation, run `docker run hello-world` and `do
 ## Build the ckan-base image
 
     $ git clone https://github.com/depositar/ckan-docker-base.git
-    $ docker build -t depositar/ckan-base ckan-docker-base/ckan-2.9/base
+    $ ./build.sh build depositar base
 
 ## Build the ckan-solr image
 
