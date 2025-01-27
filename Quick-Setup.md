@@ -18,6 +18,7 @@ To verify a successful Docker installation, run `docker run hello-world` and `do
 
     $ git clone https://github.com/depositar/depositar-docker.git
     $ cd depositar-docker
+    $ cp .env.example .env
     $ docker compose build
     $ docker compose up
 
