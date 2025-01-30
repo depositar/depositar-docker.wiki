@@ -14,6 +14,17 @@ To verify a successful Docker installation, run `docker run hello-world` and `do
     $ git clone https://github.com/depositar/ckan-solr.git
     $ docker build -t depositar/ckan-solr -f ckan-solr/solr-8/Dockerfile.spatial ckan-solr/solr-8
 
+## (Optional) Create DKIM keys for the production site:
+
+    $ opendkim-genkey -b 2048 -h rsa-sha256 -r -v --subdomains -s mail -d $DOMAIN
+    $ sed -i 's/h=rsa-sha256/h=sha256/' mail.txt
+    $ mv mail.private $DOMAIN.private
+    $ mv mail.txt $DOMAIN.txt
+
+Add the created `<domain>.txt` files to your DNS records. Then add the keys to the `postfix/dkim-keys` folder.
+
+PS. Also add the SPF record to your DNS records.
+
 ## Build the depositar service
 
     $ git clone https://github.com/depositar/depositar-docker.git
