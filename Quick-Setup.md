@@ -29,7 +29,7 @@ PS. Also add the SPF record to your DNS records.
 
     $ git clone https://github.com/depositar/depositar-docker.git
     $ cd depositar-docker
-    $ cp .env.example .env
+    $ cp .env.example .env # for the production site, edit the `CERTBOT_EMAIL` in the `.env`.
     $ docker compose build
     $ docker compose up
 
