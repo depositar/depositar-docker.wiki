@@ -16,12 +16,12 @@ To verify a successful Docker installation, run `docker run hello-world` and `do
 
 ## (Optional) Create DKIM keys for the production site (`prod-*` branch):
 
-    $ opendkim-genkey -b 2048 -h rsa-sha256 -r -v --subdomains -s mail -d $DOMAIN
+    $ sudo apt update && sudo apt install opendkim-tools
+    $ opendkim-genkey -b 2048 -h rsa-sha256 -r -v --subdomains -s mail -d <domain>
     $ sed -i 's/h=rsa-sha256/h=sha256/' mail.txt
-    $ mv mail.private $DOMAIN.private
-    $ mv mail.txt $DOMAIN.txt
+    $ sudo mv mail.private postfix/dkim-keys/<domain>.private
 
-Add the created `<domain>.txt` files to your DNS records. Then add the keys to the `postfix/dkim-keys` folder.
+Add the created `mail.txt` file to your DNS records.
 
 PS. Also add the SPF record to your DNS records.
 
